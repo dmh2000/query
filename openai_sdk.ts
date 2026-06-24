@@ -1,16 +1,6 @@
 import OpenAI from "openai";
 
-function requireEnv(name: string): string {
-  const value = process.env[name];
-
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-
-  return value;
-}
-
-const client = new OpenAI({ apiKey: requireEnv("OPENAI_API_KEY") });
+const client = new OpenAI({ apiKey: process.env["OPENAI_API_KEY"] });
 
 async function main(): Promise<void> {
   const query = process.argv[2];

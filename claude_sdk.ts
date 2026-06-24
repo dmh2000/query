@@ -1,16 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 
-function requireEnv(name: string): string {
-  const value = process.env[name];
-
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-
-  return value;
-}
-
-const client = new Anthropic({ apiKey: requireEnv("ANTHROPIC_API_KEY") });
+const client = new Anthropic({ apiKey: process.env["ANTHROPIC_API_KEY"] });
 
 async function main(): Promise<void> {
   const query = process.argv[2];

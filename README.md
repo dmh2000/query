@@ -222,17 +222,7 @@ for name, model in models:
 ```typescript
 import Anthropic from "@anthropic-ai/sdk";
 
-function requireEnv(name: string): string {
-  const value = process.env[name];
-
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-
-  return value;
-}
-
-const client = new Anthropic({ apiKey: requireEnv("ANTHROPIC_API_KEY") });
+const client = new Anthropic({ apiKey: process.env["ANTHROPIC_API_KEY"] });
 
 async function main(): Promise<void> {
   const query = process.argv[2];
@@ -262,17 +252,7 @@ void main();
 ```typescript
 import OpenAI from "openai";
 
-function requireEnv(name: string): string {
-  const value = process.env[name];
-
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-
-  return value;
-}
-
-const client = new OpenAI({ apiKey: requireEnv("OPENAI_API_KEY") });
+const client = new OpenAI({ apiKey: process.env["OPENAI_API_KEY"] });
 
 async function main(): Promise<void> {
   const query = process.argv[2];
@@ -296,17 +276,7 @@ void main();
 ```typescript
 import { GoogleGenAI } from "@google/genai";
 
-function requireEnv(name: string): string {
-  const value = process.env[name];
-
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-
-  return value;
-}
-
-const client = new GoogleGenAI({ apiKey: requireEnv("GEMINI_API_KEY") });
+const client = new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"] });
 
 async function main(): Promise<void> {
   const query = process.argv[2];
@@ -333,16 +303,6 @@ import { HumanMessage } from "@langchain/core/messages";
 import { ChatAnthropic } from "@langchain/anthropic";
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { ChatOpenAI } from "@langchain/openai";
-
-function requireEnv(name: string): string {
-  const value = process.env[name];
-
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-
-  return value;
-}
 
 function formatContent(content: unknown): string {
   if (typeof content === "string") {
@@ -377,13 +337,13 @@ async function main(): Promise<void> {
   }
 
   const models = [
-    ["OpenAI", new ChatOpenAI({ model: "gpt-4o-mini", apiKey: requireEnv("OPENAI_API_KEY") })],
-    ["Claude", new ChatAnthropic({ model: "claude-haiku-4-5", apiKey: requireEnv("ANTHROPIC_API_KEY") })],
+    ["OpenAI", new ChatOpenAI({ model: "gpt-4o-mini", apiKey: process.env["OPENAI_API_KEY"] })],
+    ["Claude", new ChatAnthropic({ model: "claude-haiku-4-5", apiKey: process.env["ANTHROPIC_API_KEY"] })],
     [
       "Gemini",
       new ChatGoogleGenerativeAI({
         model: "gemini-3.1-flash-lite",
-        apiKey: requireEnv("GEMINI_API_KEY"),
+        apiKey: process.env["GEMINI_API_KEY"],
       }),
     ],
   ] as const;
