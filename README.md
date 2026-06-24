@@ -1,11 +1,20 @@
 # So you want to query an LLM directly
 
-Say you have an app and you want it to be able to make simple queries to an LLM. You want
-to avoid using an elaborate agent like claude code or gemini. Especially if you want to 
-minimize the token cost, since the full up agents may turn a simple request into several 
-accesses to the associated LLM. 
+Say you have an app and you want it to make simple queries to an LLM — without spinning up
+a full-blown agent framework like Claude Code or Gemini CLI. Agents are great, but they can
+turn a single question into many round-trips, and with token-based pricing that adds up fast.
 
-## Python-REST
+Below are minimal, self-contained examples for querying Claude, OpenAI, and Gemini across
+four approaches: raw HTTP (Python and Bash), the provider SDKs (Python and TypeScript), and
+LangChain for a unified interface across all three.
+
+All examples take the query as a quoted command-line argument and read API keys from the
+environment (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`).
+
+## Python REST
+
+Each example posts directly to the provider's HTTP endpoint using the `requests` library —
+no SDK required.
 
 ### CLAUDE
 ```python
@@ -52,7 +61,7 @@ print(response.json()["choices"][0]["message"]["content"])
 ```
 
 ### GEMINI
-Gemini exposes an OpenAI-compatible endpoint, so you can use the OpenAI SDK pointed at Gemini's base URL:
+Gemini exposes an OpenAI-compatible endpoint, so you can point the OpenAI client at Gemini's base URL:
 ```python
 import sys
 import os
@@ -62,7 +71,7 @@ client = OpenAI(
     api_key=os.environ["GEMINI_API_KEY"],
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
 )
-# gemini uses the OpanAI REST API 
+# uses the OpenAI-compatible Gemini endpoint
 response = client.chat.completions.create(
     model="gemini-3.1-flash-lite",
     messages=[{"role": "user", "content": sys.argv[1]}],
@@ -70,7 +79,10 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Bash-REST
+## Bash REST
+
+The same REST calls via `curl`, with JSON constructed inline using Python. Useful for shell
+scripts that need a quick LLM call with no Python dependencies to install.
 
 ### CLAUDE
 ```bash
@@ -112,6 +124,7 @@ printf '%s' "$response" | python -c 'import json,sys; print(json.load(sys.stdin)
 ```
 
 ### GEMINI
+Gemini's OpenAI-compatible endpoint works here too — just swap the URL and key.
 ```bash
 #!/usr/bin/env bash
 
@@ -131,6 +144,9 @@ printf '%s' "$response" | python -c 'import json,sys; print(json.load(sys.stdin)
 ```
 
 ## Python SDK
+
+Using the official provider SDKs gives you typed responses, automatic retries, and cleaner
+error handling compared to raw HTTP.
 
 ### CLAUDE
 ```python
@@ -216,7 +232,10 @@ for name, model in models:
     print()
 ```
 
-## Typescript SDK
+## TypeScript SDK
+
+The same SDK calls in TypeScript. Run directly with `npx tsx <file>.ts "your query"` — no
+separate compile step needed.
 
 ### CLAUDE
 ```typescript
