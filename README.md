@@ -11,6 +11,8 @@ LangChain for a unified interface across all three.
 All examples take the query as a quoted command-line argument and read API keys from the
 environment (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`).
 
+Many apps that host local LLM's support the OpenAI REST and SDK interfaces, including Ollama and LM Studio among others. 
+
 ## Python REST
 
 Each example posts directly to the provider's HTTP endpoint using the `requests` library —
